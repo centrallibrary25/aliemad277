@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التطوع - تسجيل متطوعين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #d4a017;
+            --accent-color: #2e8b57;
+            --light-color: #f8f9fa;
+            --dark-color: #2d3748;
+            --danger-color: #e53e3e;
+            --success-color: #38a169;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الهيدر - التصميم المحدث */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+            color: white;
+            padding: 0.8rem 0;
+            box-shadow: var(--box-shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        /* حالة الهدر عند التمرير لأعلى */
+        header.scrolled-up {
+            transform: translateY(0);
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+        }
+
+        /* حالة الهدر عند التمرير لأسفل */
+        header.scrolled-down {
+            transform: translateY(-100%);
+        }
+
+        /* حالة الهدر المضغوط عند أعلى الصفحة */
+        header.compact {
+            padding: 0.5rem 0;
+            background: rgba(44, 90, 160, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        /* حالة المحتوى المضغوط */
+        header.compact .header-content {
+            padding: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        /* حالة اللوجو المضغوط */
+        header.compact .logo {
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        /* حالة الأيقونة المضغوطة */
+        header.compact .logo i {
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        /* حالة العنوان المضغوط */
+        header.compact .logo h1 {
+            font-size: 1.3rem;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        /* حالة القائمة المضغوطة */
+        header.compact nav ul {
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        /* حالة الروابط المضغوطة */
+        header.compact nav a {
+            padding: 5px 8px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* زر القائمة المتنقلة - تصميم مصغر */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: var(--transition);
+        }
+
+        /* حالة الزر المضغوط */
+        header.compact .mobile-menu-btn {
+            font-size: 1.2rem;
+        }
+
+        /* المعلومات التلامسية - إزالة من الهدر */
+        .header-contact {
+            display: none;
+        }
+
+        /* محتوى الهدر المصغر */
+        .compact-header-content {
+            display: none;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .compact-header-content .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.85rem;
+        }
+
+        .compact-header-content .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .compact-header-content .contact-item:hover {
+            color: var(--secondary-color);
+        }
+
+        .compact-header-content .contact-item i {
+            font-size: 0.9rem;
+        }
+
+        /* إظهار المحتوى المصغر في الهدر المضغوط */
+        header.compact .compact-header-content {
+            display: flex;
+        }
+
+        /* إخفاء بعض العناصر في الوضع المضغوط */
+        header.compact .regular-content {
+            display: none;
+        }
+
+        /* المحتوى الرئيسي - مع تعديل الهدر الثابت */
+        main {
+            padding: 6rem 0 2.5rem 0;
+            transition: var(--transition);
+        }
+
+        /* تعديل المسافة العلوية للهدر المضغوط */
+        header.compact + main {
+            padding-top: 5.5rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .page-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* تصميم التبويب */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تصميم الاستمارة */
+        .form-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .form-container:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+
+        .form-control.error {
+            border-color: var(--danger-color);
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .photo-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .photo-upload:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(44, 90, 160, 0.02);
+        }
+
+        .photo-upload i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .photo-preview {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f0f2f5;
+            display: none;
+            margin: 0 auto;
+        }
+
+        /* تصميم المهارات */
+        .skills-container, .volunteer-areas-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .skill-checkbox, .area-checkbox {
+            display: none;
+        }
+
+        .skill-label, .area-label {
+            padding: 10px 20px;
+            background-color: #f0f2f5;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .skill-checkbox:checked + .skill-label,
+        .area-checkbox:checked + .area-label {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(44, 90, 160, 0.3);
+        }
+
+        /* لوحة التحكم */
+        .dashboard-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #f8f9fa;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-btn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-contact-item:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* تصميم الهاتف */
+        @media (max-width: 992px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* إخفاء معلومات الاتصال في الهدر المضغوط على الشاشات المتوسطة */
+            header.compact .compact-header-content .contact-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* إخفاء القائمة العادية وإظهار زر القائمة */
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            /* إخفاء المحتوى المضغوط على الهواتف */
+            .compact-header-content {
+                display: none !important;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-contact-info {
+                align-items: center;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .form-container {
+                padding: 1.2rem;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+            
+            /* جعل الهدر أصغر على الهواتف الصغيرة */
+            header {
+                padding: 0.6rem 0;
+            }
+            
+            header.compact {
+                padding: 0.4rem 0;
+            }
+            
+            .logo h1 {
+                font-size: 1.3rem;
+            }
+            
+            header.compact .logo h1 {
+                font-size: 1.1rem;
+            }
+            
+            .logo i {
+                font-size: 1.5rem;
+            }
+            
+            header.compact .logo i {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* رسائل التنبيه */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .alert-success {
+            background-color: rgba(56, 161, 105, 0.1);
+            border-left: 4px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .alert-error {
+            background-color: rgba(229, 62, 62, 0.1);
+            border-left: 4px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .alert i {
+            font-size: 1.5rem;
+        }
+
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر المحدث -->
+    <header id="main-header">
+        <div class="container header-content">
+            <div class="logo regular-content">
+                <i class="fas fa-hands-helping"></i>
+                <h1>منصة التطوع <span>العراقية</span></h1>
+            </div>
+            
+            <!-- المحتوى المصغر للهدر المضغوط -->
+            <div class="compact-header-content">
+                <div class="logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <h1>منصة التطوع</h1>
+                </div>
+                
+                <div class="contact-info">
+                    <a href="tel:07701234567" class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>0770-123-4567</span>
+                    </a>
+                    <a href="mailto:volunteer@iraq.org" class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>volunteer@iraq.org</span>
+                    </a>
+                </div>
+            </div>
+            
+            <nav class="regular-content">
+                <ul id="main-nav">
+                    <li><a href="#" class="active">الرئيسية</a></li>
+                    <li><a href="#form-section">التسجيل</a></li>
+                    <li><a href="#dashboard-section">لوحة التحكم</a></li>
+                    <li><a href="#">عن المنصة</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <section class="page-title fade-in">
+            <h2 style="color: #eff1f3">سجل الآن في فريق التطوع العراقي </h2>
+                        <h2>سجل الآن في فريق التطوع </h2>
+
+            <p>انضم إلى آلاف المتطوعين في جميع أنحاء العراق وساهم في بناء مجتمع أفضل من خلال مهاراتك ووقتك</p>
+        </section>
+
+        <!-- التبويب -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="form-section">استمارة التسجيل</button>
+            <button class="tab-btn" data-tab="dashboard-section">لوحة التحكم</button>
+        </div>
+
+        <!-- استمارة التسجيل -->
+        <section id="form-section" class="tab-content active">
+            <div class="form-container">
+                <!-- رسالة نجاح/خطأ -->
+                <div id="form-message" class="alert" style="display:none;"></div>
+                
+                <form id="volunteer-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="photo" class="required">الصورة الشخصية</label>
+                            <div class="photo-upload" id="photo-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>انقر لرفع الصورة الشخصية</p>
+                                <p>الحجم الأقصى: 2MB</p>
+                                <img id="photo-preview" class="photo-preview" alt="معاينة الصورة">
+                                <input type="file" id="photo" name="photo" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="full-name" class="required">الاسم الكامل</label>
+                            <input type="text" id="full-name" name="full-name" class="form-control" placeholder="أدخل الاسم الكامل">
+                            <div class="error-message" id="name-error">الرجاء إدخال الاسم الكامل</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="required">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="مثال: 07701234567">
+                            <div class="error-message" id="phone-error">الرجاء إدخال رقم هاتف صحيح</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="required">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="example@email.com">
+                            <div class="error-message" id="email-error">الرجاء إدخال بريد إلكتروني صحيح</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city" class="required">المدينة</label>
+                            <select id="city" name="city" class="form-control">
+                                <option value="">اختر المدينة</option>
+                                <option value="بغداد">بغداد</option>
+                                <option value="البصرة">البصرة</option>
+                                <option value="الموصل">الموصل</option>
+                                <option value="أربيل">أربيل</option>
+                                <option value="السليمانية">السليمانية</option>
+                                <option value="النجف">النجف</option>
+                                <option value="كربلاء">كربلاء</option>
+                                <option value="بابل">بابل</option>
+                                <option value="واسط">واسط</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <div class="error-message" id="city-error">الرجاء اختيار المدينة</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="availability" class="required">ساعات التفرغ أسبوعياً</label>
+                            <select id="availability" name="availability" class="form-control">
+                                <option value="">اختر عدد الساعات</option>
+                                <option value="1-5">1-5 ساعات</option>
+                                <option value="6-10">6-10 ساعات</option>
+                                <option value="11-15">11-15 ساعات</option>
+                                <option value="16-20">16-20 ساعات</option>
+                                <option value="20+">أكثر من 20 ساعة</option>
+                            </select>
+                            <div class="error-message" id="availability-error">الرجاء اختيار عدد الساعات</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">المهارات</label>
+                        <div class="skills-container">
+                            <input type="checkbox" id="skill1" class="skill-checkbox" name="skills" value="التواصل والقيادة">
+                            <label for="skill1" class="skill-label">التواصل والقيادة</label>
+                            
+                            <input type="checkbox" id="skill2" class="skill-checkbox" name="skills" value="الرعاية الصحية">
+                            <label for="skill2" class="skill-label">الرعاية الصحية</label>
+                            
+                            <input type="checkbox" id="skill3" class="skill-checkbox" name="skills" value="التعليم والتدريس">
+                            <label for="skill3" class="skill-label">التعليم والتدريس</label>
+                            
+                            <input type="checkbox" id="skill4" class="skill-checkbox" name="skills" value="اللغات الأجنبية">
+                            <label for="skill4" class="skill-label">اللغات الأجنبية</label>
+                            
+                            <input type="checkbox" id="skill5" class="skill-checkbox" name="skills" value="البرمجة والتقنية">
+                            <label for="skill5" class="skill-label">البرمجة والتقنية</label>
+                            
+                            <input type="checkbox" id="skill6" class="skill-checkbox" name="skills" value="التصميم والفنون">
+                            <label for="skill6" class="skill-label">التصميم والفنون</label>
+                            
+                            <input type="checkbox" id="skill7" class="skill-checkbox" name="skills" value="الكتابة والإعلام">
+                            <label for="skill7" class="skill-label">الكتابة والإعلام</label>
+                            
+                            <input type="checkbox" id="skill8" class="skill-checkbox" name="skills" value="الإنشاء والصيانة">
+                            <label for="skill8" class="skill-label">الإنشاء والصيانة</label>
+                        </div>
+                        <div class="error-message" id="skills-error">الرجاء اختيار مهارة واحدة على الأقل</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">مجالات التطوع</label>
+                        <div class="volunteer-areas-container">
+                            <input type="checkbox" id="area1" class="area-checkbox" name="areas" value="الرعاية الصحية">
+                            <label for="area1" class="area-label">الرعاية الصحية</label>
+                            
+                            <input type="checkbox" id="area2" class="area-checkbox" name="areas" value="التعليم">
+                            <label for="area2" class="area-label">التعليم</label>
+                            
+                            <input type="checkbox" id="area3" class="area-checkbox" name="areas" value="الإغاثة والطوارئ">
+                            <label for="area3" class="area-label">الإغاثة والطوارئ</label>
+                            
+                            <input type="checkbox" id="area4" class="area-checkbox" name="areas" value="البيئة">
+                            <label for="area4" class="area-label">البيئة</label>
+                            
+                            <input type="checkbox" id="area5" class="area-checkbox" name="areas" value="رعاية الأيتام">
+                            <label for="area5" class="area-label">رعاية الأيتام</label>
+                            
+                            <input type="checkbox" id="area6" class="area-checkbox" name="areas" value="كبار السن">
+                            <label for="area6" class="area-label">كبار السن</label>
+                            
+                            <input type="checkbox" id="area7" class="area-checkbox" name="areas" value="الفعاليات الثقافية">
+                            <label for="area7" class="area-label">الفعاليات الثقافية</label>
+                            
+                            <input type="checkbox" id="area8" class="area-checkbox" name="areas" value="التوعية المجتمعية">
+                            <label for="area8" class="area-label">التوعية المجتمعية</label>
+                        </div>
+                        <div class="error-message" id="areas-error">الرجاء اختيار مجال تطوع واحد على الأقل</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">ملاحظات إضافية</label>
+                        <textarea id="notes" name="notes" class="form-control" rows="4" placeholder="أي معلومات إضافية تود مشاركتها معنا..."></textarea>
+                    </div>
+
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-primary pulse">
+                            <i class="fas fa-user-plus"></i> سجل كمتطوع
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- لوحة التحكم -->
+        <section id="dashboard-section" class="tab-content">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> لوحة التحكم - إدارة المتطوعين</h2>
+                    <p>عرض وتعديل وحذف بيانات المتطوعين المسجلين</p>
+                </div>
+                
+                <div class="container" style="padding: 2rem;">
+                    <!-- إحصائيات -->
+                    <div class="stats">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3 id="total-volunteers">0</h3>
+                            <p>إجمالي المتطوعين</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-city"></i>
+                            <h3 id="total-cities">0</h3>
+                            <p>عدد المدن</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h3 id="avg-hours">0</h3>
+                            <p>متوسط الساعات التطوعية</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3 id="new-this-month">0</h3>
+                            <p>مسجلون هذا الشهر</p>
+                        </div>
+                    </div>
+                    
+                    <!-- جدول المتطوعين -->
+                    <div class="table-container">
+                        <h3 style="margin-bottom: 1.5rem;">قائمة المتطوعين</h3>
+                        
+                        <div class="table-responsive">
+                            <table id="volunteers-table">
+                                <thead>
+                                    <tr>
+                                        <th>الصورة</th>
+                                        <th>الاسم</th>
+                                        <th>الهاتف</th>
+                                        <th>المدينة</th>
+                                        <th>المهارات</th>
+                                        <th>مجالات التطوع</th>
+                                        <th>ساعات التفرغ</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="volunteers-table-body">
+                                    <!-- سيتم ملء الجدول بالبيانات من خلال JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- زر العودة للأعلى -->
+    <a href="#" class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>منصة التطوع </h3>
+                </div>
+                
+                <div class="footer-contact-info">
+                    <a href="tel:07701234567" class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>0770-123-4567</span>
+                    </a>
+                    <a href="mailto:volunteer@iraq.org" class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>volunteer@iraq.org</span>
+                    </a>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span> العراق</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 | منصة التطوع </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات المتطوعين (محاكاة لقاعدة البيانات)
+        let volunteers = JSON.parse(localStorage.getItem('volunteers')) || [];
+        
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            initTabs();
+            initPhotoUpload();
+            initFormValidation();
+            updateDashboard();
+            renderVolunteersTable();
+            initHeaderScrollBehavior();
+            
+            // عرض رسالة ترحيبية
+            if (volunteers.length === 0) {
+                showMessage('مرحباً بك في منصة التطوع العراقية! ابدأ بتسجيل أول متطوع.', 'success');
+            }
+        });
+        
+        // إدارة التبويبات
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // تحديث الأزرار النشطة
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // تحديث المحتوى النشط
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                    
+                    // تحديث لوحة التحكم عند التبديل إليها
+                    if (tabId === 'dashboard-section') {
+                        updateDashboard();
+                    }
+                });
+            });
+        }
+        
+        // رفع الصورة الشخصية
+        function initPhotoUpload() {
+            const photoUploadArea = document.getElementById('photo-upload-area');
+            const photoInput = document.getElementById('photo');
+            const photoPreview = document.getElementById('photo-preview');
+            
+            photoUploadArea.addEventListener('click', () => {
+                photoInput.click();
+            });
+            
+            photoInput.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const file = this.files[0];
+                    
+                    // التحقق من حجم الملف (2MB كحد أقصى)
+                    if (file.size > 2 * 1024 * 1024) {
+                        showMessage('حجم الصورة كبير جداً. الحد الأقصى هو 2MB.', 'error');
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        photoPreview.src = e.target.result;
+                        photoPreview.style.display = 'block';
+                        photoUploadArea.querySelector('i').style.display = 'none';
+                        photoUploadArea.querySelector('p').style.display = 'none';
+                    }
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        // التحقق من صحة الاستمارة
+        function initFormValidation() {
+            const form = document.getElementById('volunteer-form');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (validateForm()) {
+                    saveVolunteer();
+                }
+            });
+            
+            // التحقق أثناء الكتابة
+            const inputs = form.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this.id);
+                });
+            });
+        }
+        
+        // التحقق من حقل معين
+        function validateField(fieldId) {
+            let isValid = true;
+            const errorElement = document.getElementById(`${fieldId}-error`);
+            
+            switch(fieldId) {
+                case 'full-name':
+                    const name = document.getElementById('full-name').value.trim();
+                    isValid = name.length >= 3;
+                    break;
+                    
+                case 'phone':
+                    const phone = document.getElementById('phone').value.trim();
+                    const phoneRegex = /^07[0-9]{9}$/;
+                    isValid = phoneRegex.test(phone);
+                    break;
+                    
+                case 'email':
+                    const email = document.getElementById('email').value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    isValid = emailRegex.test(email);
+                    break;
+                    
+                case 'city':
+                    const city = document.getElementById('city').value;
+                    isValid = city !== '';
+                    break;
+                    
+                case 'availability':
+                    const availability = document.getElementById('availability').value;
+                    isValid = availability !== '';
+                    break;
+                    
+                default:
+                    return true;
+            }
+            
+            // عرض أو إخفاء رسالة الخطأ
+            if (!isValid) {
+                document.getElementById(fieldId).classList.add('error');
+                errorElement.style.display = 'block';
+            } else {
+                document.getElementById(fieldId).classList.remove('error');
+                errorElement.style.display = 'none';
+            }
+            
+            return isValid;
+        }
+        
+        // التحقق من المهارات والمجالات
+        function validateSkillsAndAreas() {
+            const skills = document.querySelectorAll('.skill-checkbox:checked');
+            const areas = document.querySelectorAll('.area-checkbox:checked');
+            
+            const skillsError = document.getElementById('skills-error');
+            const areasError = document.getElementById('areas-error');
+            
+            let isValid = true;
+            
+            if (skills.length === 0) {
+                skillsError.style.display = 'block';
+                isValid = false;
+            } else {
+                skillsError.style.display = 'none';
+            }
+            
+            if (areas.length === 0) {
+                areasError.style.display = 'block';
+                isValid = false;
+            } else {
+                areasError.style.display = 'none';
+            }
+            
+            return isValid;
+        }
+        
+        // التحقق من كامل النموذج
+        function validateForm() {
+            let isValid = true;
+            
+            // التحقق من الحقول الأساسية
+            const requiredFields = ['full-name', 'phone', 'email', 'city', 'availability'];
+            requiredFields.forEach(field => {
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+            
+            // التحقق من المهارات والمجالات
+            if (!validateSkillsAndAreas()) {
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // حفظ بيانات المتطوع
+        function saveVolunteer() {
+            // جمع البيانات من الاستمارة
+            const formData = {
+                id: Date.now(), // معرف فريد
+                photo: document.getElementById('photo-preview').src || 'https://via.placeholder.com/150',
+                fullName: document.getElementById('full-name').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                city: document.getElementById('city').value,
+                availability: document.getElementById('availability').value,
+                skills: [],
+                areas: [],
+                notes: document.getElementById('notes').value.trim(),
+                registrationDate: new Date().toLocaleDateString('ar-IQ')
+            };
+            
+            // جمع المهارات المختارة
+            document.querySelectorAll('.skill-checkbox:checked').forEach(cb => {
+                formData.skills.push(cb.value);
+            });
+            
+            // جمع مجالات التطوع المختارة
+            document.querySelectorAll('.area-checkbox:checked').forEach(cb => {
+                formData.areas.push(cb.value);
+            });
+            
+            // إضافة المتطوع إلى القائمة
+            volunteers.push(formData);
+            
+            // حفظ في التخزين المحلي (محاكاة لقاعدة البيانات)
+            localStorage.setItem('volunteers', JSON.stringify(volunteers));
+            
+            // عرض رسالة نجاح
+            showMessage('تم تسجيل المتطوع بنجاح! شكراً لانضمامك إلى فريق التطوع.', 'success');
+            
+            // تحديث لوحة التحكم
+            updateDashboard();
+            renderVolunteersTable();
+            
+            // إعادة تعيين الاستمارة
+            resetForm();
+            
+            // التبديل إلى لوحة التحكم
+            document.querySelector('[data-tab="dashboard-section"]').click();
+        }
+        
+        // إعادة تعيين الاستمارة
+        function resetForm() {
+            document.getElementById('volunteer-form').reset();
+            document.getElementById('photo-preview').style.display = 'none';
+            
+            // إعادة عرض أيقونة وأزرار رفع الصورة
+            const photoUploadArea = document.getElementById('photo-upload-area');
+            photoUploadArea.querySelector('i').style.display = 'block';
+            photoUploadArea.querySelector('p').style.display = 'block';
+            
+            // إزالة رسائل الخطأ
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // إزالة حالة الخطأ من الحقول
+            document.querySelectorAll('.form-control').forEach(el => {
+                el.classList.remove('error');
+            });
+        }
+        
+        // عرض رسالة للمستخدم
+        function showMessage(text, type) {
+            const messageElement = document.getElementById('form-message');
+            
+            messageElement.textContent = text;
+            messageElement.className = `alert alert-${type}`;
+            messageElement.style.display = 'flex';
+            
+            // إضافة أيقونة حسب نوع الرسالة
+            const icon = document.createElement('i');
+            icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+            messageElement.prepend(icon);
+            
+            // إخفاء الرسالة بعد 5 ثوانٍ
+            setTimeout(() => {
+                messageElement.style.display = 'none';
+            }, 5000);
+        }
+        
+        // تحديث لوحة التحكم
+        function updateDashboard() {
+            // تحديث الإحصائيات
+            document.getElementById('total-volunteers').textContent = volunteers.length;
+            
+            // حساب عدد المدن الفريدة
+            const uniqueCities = [...new Set(volunteers.map(v => v.city))];
+            document.getElementById('total-cities').textContent = uniqueCities.length;
+            
+            // حساب متوسط الساعات
+            let totalHours = 0;
+            volunteers.forEach(v => {
+                const hoursRange = v.availability.split('-')[0];
+                totalHours += parseInt(hoursRange) || 0;
+            });
+            
+            const avgHours = volunteers.length > 0 ? Math.round(totalHours / volunteers.length) : 0;
+            document.getElementById('avg-hours').textContent = avgHours;
+            
+            // حساب المسجلين هذا الشهر (محاكاة)
+            const thisMonth = new Date().getMonth();
+            const thisMonthVolunteers = volunteers.filter(v => {
+                const regDate = new Date(v.id);
+                return regDate.getMonth() === thisMonth;
+            });
+            document.getElementById('new-this-month').textContent = thisMonthVolunteers.length;
+        }
+        
+        // عرض بيانات المتطوعين في الجدول
+        function renderVolunteersTable() {
+            const tableBody = document.getElementById('volunteers-table-body');
+            tableBody.innerHTML = '';
+            
+            if (volunteers.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-users-slash" style="font-size: 2.5rem; color: #ccc; margin-bottom: 15px;"></i>
+                            <p>لا يوجد متطوعين مسجلين بعد</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            volunteers.forEach(volunteer => {
+                const row = document.createElement('tr');
+                
+                // تقليل عدد المهارات والمجالات المعروضة
+                const shortSkills = volunteer.skills.slice(0, 2).join('، ');
+                const shortAreas = volunteer.areas.slice(0, 2).join('، ');
+                
+                row.innerHTML = `
+                    <td><img src="${volunteer.photo}" alt="${volunteer.fullName}" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"></td>
+                    <td>${volunteer.fullName}</td>
+                    <td>${volunteer.phone}</td>
+                    <td>${volunteer.city}</td>
+                    <td>${shortSkills}${volunteer.skills.length > 2 ? '...' : ''}</td>
+                    <td>${shortAreas}${volunteer.areas.length > 2 ? '...' : ''}</td>
+                    <td>${volunteer.availability} ساعة</td>
+                    <td class="actions">
+                        <button class="action-btn view-btn" onclick="viewVolunteer(${volunteer.id})"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn edit-btn" onclick="editVolunteer(${volunteer.id})"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete-btn" onclick="deleteVolunteer(${volunteer.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // عرض بيانات متطوع
+        function viewVolunteer(id) {
+            const volunteer = volunteers.find(v => v.id === id);
+            if (volunteer) {
+                alert(`تفاصيل المتطوع:\n\nالاسم: ${volunteer.fullName}\nالهاتف: ${volunteer.phone}\nالبريد: ${volunteer.email}\nالمدينة: ${volunteer.city}\nالمهارات: ${volunteer.skills.join('، ')}\nمجالات التطوع: ${volunteer.areas.join('، ')}\nساعات التفرغ: ${volunteer.availability}\nملاحظات: ${volunteer.notes || 'لا توجد'}\nتاريخ التسجيل: ${volunteer.registrationDate}`);
+            }
+        }
+        
+        // تعديل بيانات متطوع
+        function editVolunteer(id) {
+            // في التطبيق الحقيقي، هنا سيتم فتح نموذج التعديل
+            alert(`سيتم فتح نموذج تعديل بيانات المتطوع (ID: ${id}) في النسخة الكاملة`);
+        }
+        
+        // حذف متطوع
+        function deleteVolunteer(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المتطوع؟')) {
+                volunteers = volunteers.filter(v => v.id !== id);
+                localStorage.setItem('volunteers', JSON.stringify(volunteers));
+                
+                // تحديث العرض
+                updateDashboard();
+                renderVolunteersTable();
+                
+                showMessage('تم حذف المتطوع بنجاح', 'success');
+            }
+        }
+        
+        // القائمة المتنقلة للهواتف
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        });
+        
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('#main-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('main-nav');
+                nav.classList.remove('active');
+            });
+        });
+        
+        // سلوك الهدر مع التمرير
+        function initHeaderScrollBehavior() {
+            const header = document.getElementById('main-header');
+            const backToTopBtn = document.getElementById('back-to-top');
+            let lastScrollTop = 0;
+            let scrollTimeout;
+            
+            // التعامل مع التمرير
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const isScrollingDown = scrollTop > lastScrollTop;
+                const isAtTop = scrollTop < 50;
+                
+                // إظهار/إخفاء زر العودة للأعلى
+                if (scrollTop > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+                
+                // التحكم في حالة الهدر
+                if (isAtTop) {
+                    // عند أعلى الصفحة - إعادة الهدر لحجمه الطبيعي
+                    header.classList.remove('compact', 'scrolled-down', 'scrolled-up');
+                } else if (isScrollingDown && scrollTop > 100) {
+                    // عند التمرير لأسفل - إخفاء الهدر
+                    header.classList.remove('scrolled-up', 'compact');
+                    header.classList.add('scrolled-down');
+                } else {
+                    // عند التمرير لأعلى - إظهار الهدر المضغوط
+                    header.classList.remove('scrolled-down');
+                    header.classList.add('scrolled-up', 'compact');
+                }
+                
+                lastScrollTop = scrollTop;
+                
+                // إلغاء المؤقت السابق وضبط مؤقت جديد
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(function() {
+                    // بعد التوقف عن التمرير، تأكد من أن الهدر ظاهر
+                    if (scrollTop > 100) {
+                        header.classList.remove('scrolled-down');
+                        header.classList.add('scrolled-up', 'compact');
+                    }
+                }, 150);
+            });
+            
+            // زر العودة للأعلى
+            backToTopBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // إغلاق القائمة المتنقلة عند التمرير (للهواتف فقط)
+            window.addEventListener('scroll', function() {
+                if (window.innerWidth <= 768) {
+                    const nav = document.getElementById('main-nav');
+                    nav.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
